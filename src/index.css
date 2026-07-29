@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply bg-pearl-100 text-ink-900 font-sans antialiased transition-colors duration-500;
+    font-feature-settings: "ss01", "liga";
+  }
+  .dark body {
+    @apply bg-ink-900 text-cream-100;
+  }
+  ::selection {
+    @apply bg-gold-300/40 text-ink-900;
+  }
+  .dark ::selection {
+    @apply bg-gold-400/30 text-cream-100;
+  }
+}
+
+@layer components {
+  .container-luxe {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply font-sans text-xs font-medium uppercase tracking-[0.32em] text-champagne-600;
+  }
+  .dark .eyebrow {
+    @apply text-champagne-400;
+  }
+  .h-display {
+    @apply font-serif font-light leading-[1.05] tracking-tight;
+  }
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-ink-900 px-8 py-4 text-xs font-sans font-semibold uppercase tracking-[0.25em] text-cream-100 transition-all duration-500 hover:bg-gold-600 hover:text-ink-900;
+  }
+  .dark .btn-gold {
+    @apply bg-cream-100 text-ink-900 hover:bg-gold-500;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink-300 px-8 py-4 text-xs font-sans font-semibold uppercase tracking-[0.25em] text-ink-800 transition-all duration-500 hover:border-ink-900 hover:bg-ink-900 hover:text-cream-100;
+  }
+  .dark .btn-outline {
+    @apply border-cream-400/40 text-cream-100 hover:border-cream-100 hover:bg-cream-100 hover:text-ink-900;
+  }
+  .link-underline {
+    @apply relative after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-500 hover:after:w-full;
+  }
+  .input-line {
+    @apply w-full border-b border-cream-400 bg-transparent py-3 font-sans text-ink-900 placeholder:text-cream-500 focus:border-gold-500 focus:outline-none focus:ring-0;
+  }
+  .dark .input-line {
+    @apply border-cream-400/30 text-cream-100 placeholder:text-cream-500/60;
+  }
+  .label-mini {
+    @apply mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-cream-700;
+  }
+  .dark .label-mini {
+    @apply text-cream-400;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .reveal {
+    opacity: 0;
+  }
+  .reveal.is-visible {
+    animation: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F3F0EA;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #221e1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #C2B7A4;
+  border-radius: 9999px;
+  border: 2px solid #F3F0EA;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #544b3f;
+  border-color: #221e1a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #827868;
+}
+
+/* Hide number input spinners */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}

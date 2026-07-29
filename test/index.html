@@ -1,0 +1,649 @@
+<!-- Ever After Events en HTML -->
+<!doctype html>
+<html lang="fr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ever After Events • Mariages d'exception</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap");
+
+      :root {
+        --gold: #d4af77;
+      }
+
+      .hero-bg {
+        background-image:
+          linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.55)),
+          url("https://picsum.photos/id/1015/2000/1200");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+      }
+
+      .nav-link {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .nav-link:hover {
+        color: #d4af77;
+        transform: translateY(-2px);
+      }
+
+      .card-hover {
+        transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .card-hover:hover {
+        transform: translateY(-20px) scale(1.03);
+        box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+      }
+
+      .gold-border {
+        position: relative;
+      }
+
+      .gold-border::after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(to right, #d4af77, #f5e8c7);
+      }
+
+      .floating {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-25px);
+        }
+      }
+
+      .gallery-img {
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .gallery-img:hover {
+        transform: scale(1.08);
+        filter: brightness(1.1) contrast(1.15);
+      }
+
+      .heart {
+        color: #e11d48;
+      }
+    </style>
+  </head>
+  <body class="bg-[#f9f5f0] text-gray-800 font-['Inter'] overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#d4af77]/20"
+    >
+      <div
+        class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 bg-[#d4af77] rounded-full flex items-center justify-center text-white font-bold text-2xl leading-none pt-1"
+          >
+            E
+          </div>
+          <div>
+            <span class="text-2xl font-bold tracking-tight section-title"
+              >Ever After</span
+            >
+          </div>
+        </div>
+
+        <div class="hidden md:flex items-center gap-10 text-sm font-medium">
+          <a href="#hero" class="nav-link">Accueil</a>
+          <a href="#apropos" class="nav-link">À propos</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#galerie" class="nav-link">Galerie</a>
+          <a href="#avis" class="nav-link">Avis</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <a
+          href="#contact"
+          class="px-8 py-4 bg-[#d4af77] hover:bg-[#c19a5f] text-white font-semibold rounded-full transition-all duration-300 flex items-center gap-3 text-sm tracking-widest uppercase"
+        >
+          <i class="fas fa-heart"></i>
+          COMMENCER L'AVENTURE
+        </a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero-bg h-screen flex items-center relative">
+      <div class="max-w-5xl mx-auto px-8 text-center text-white z-10">
+        <div
+          class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-6 py-2 rounded-full mb-8 border border-white/30"
+        >
+          <span class="text-xs tracking-[3px] font-medium"
+            >PARIS • CÔTE D'AZUR • PROVENCE</span
+          >
+        </div>
+
+        <h1
+          class="text-7xl md:text-8xl font-bold section-title leading-none mb-6 tracking-tighter"
+        >
+          Votre histoire<br />mérite le plus beau<br />des chapitres
+        </h1>
+
+        <p class="max-w-lg mx-auto text-xl text-white/90 mb-12">
+          Ever After Events transforme vos rêves en moments inoubliables. Une
+          agence de mariage d'exception pour les couples qui veulent
+          l'extraordinaire.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+          <a
+            href="#contact"
+            class="group px-12 py-6 bg-white text-gray-900 hover:bg-[#d4af77] hover:text-white font-semibold text-lg rounded-2xl flex items-center justify-center gap-4 transition-all duration-500"
+          >
+            RÊVER NOTRE MARIAGE
+            <i
+              class="fas fa-arrow-right group-active:rotate-45 transition-transform"
+            ></i>
+          </a>
+
+          <a
+            href="#galerie"
+            class="px-12 py-6 border-2 border-white/70 hover:border-white text-white font-medium text-lg rounded-2xl transition-all"
+          >
+            VOIR NOS MARIAGES
+          </a>
+        </div>
+
+        <div class="mt-20 flex justify-center gap-16 text-sm">
+          <div class="text-center">
+            <div class="text-4xl font-light">87</div>
+            <div class="text-white/70">Mariages réalisés</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl font-light">4.98</div>
+            <div class="text-white/70">Note moyenne</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl font-light">12</div>
+            <div class="text-white/70">Pays célébrés</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-12 left-1/2 flex flex-col items-center">
+        <div class="text-white/60 text-xs tracking-widest mb-3">
+          SCROLL POUR DÉCOUVRIR
+        </div>
+        <div
+          class="w-px h-16 bg-gradient-to-b from-transparent via-white/40 to-transparent"
+        ></div>
+      </div>
+
+      <!-- Floating hearts -->
+      <div class="absolute top-1/4 left-12 text-6xl floating opacity-30">♡</div>
+      <div
+        class="absolute bottom-1/3 right-16 text-5xl floating opacity-20 delay-300"
+      >
+        ♡
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="apropos" class="py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="grid md:grid-cols-12 gap-16 items-center">
+          <div class="md:col-span-5">
+            <div class="sticky top-28">
+              <span
+                class="uppercase tracking-[4px] text-[#d4af77] font-medium text-sm"
+                >NOTRE HISTOIRE</span
+              >
+              <h2 class="section-title text-6xl leading-none mt-4 mb-8">
+                Des rêves tissés avec amour depuis 2018
+              </h2>
+              <div class="gold-border h-px w-20 mb-8"></div>
+              <p class="text-lg leading-relaxed text-gray-600">
+                Fondée par deux passionnées de l'amour et de la beauté, Ever
+                After Events est bien plus qu'une agence : nous sommes les
+                gardiennes de vos plus beaux souvenirs.
+              </p>
+            </div>
+          </div>
+
+          <div class="md:col-span-7">
+            <div
+              class="aspect-video bg-[#f5e8c7] rounded-3xl overflow-hidden relative"
+            >
+              <img
+                src="https://picsum.photos/id/1016/1200/800"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                alt="Équipe Ever After"
+              />
+            </div>
+            <div class="grid grid-cols-3 gap-8 mt-12">
+              <div>
+                <div class="text-5xl font-light text-[#d4af77]">42</div>
+                <div class="font-medium">Destinations de rêve</div>
+              </div>
+              <div>
+                <div class="text-5xl font-light text-[#d4af77]">120+</div>
+                <div class="font-medium">Fournisseurs d'exception</div>
+              </div>
+              <div>
+                <div class="text-5xl font-light text-[#d4af77]">100%</div>
+                <div class="font-medium">Couples comblés</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-28 bg-[#f9f5f0]">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="text-center mb-20">
+          <span class="uppercase text-sm tracking-widest text-[#d4af77]"
+            >Ce que nous offrons</span
+          >
+          <h2 class="section-title text-6xl mt-4">
+            Des expériences sur mesure
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-10">
+          <!-- Service 1 -->
+          <div class="bg-white rounded-3xl p-10 card-hover">
+            <div
+              class="w-16 h-16 bg-rose-100 rounded-2xl flex items-center justify-center text-4xl mb-8"
+            >
+              💍
+            </div>
+            <h3 class="text-3xl font-semibold mb-4">Organisation Complète</h3>
+            <p class="text-gray-600 leading-relaxed">
+              De la première idée jusqu'au dernier verre, nous gérons chaque
+              détail pour que vous ne pensiez qu'à l'essentiel : vous aimer.
+            </p>
+            <ul class="mt-8 space-y-4 text-sm">
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check text-[#d4af77]"></i> Recherche de lieux
+                d'exception
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check text-[#d4af77]"></i> Coordination jour J
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check text-[#d4af77]"></i> Scénographie &amp;
+                décoration
+              </li>
+            </ul>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="bg-white rounded-3xl p-10 card-hover">
+            <div
+              class="w-16 h-16 bg-amber-100 rounded-2xl flex items-center justify-center text-4xl mb-8"
+            >
+              🌸
+            </div>
+            <h3 class="text-3xl font-semibold mb-4">Cérémonie Laïque</h3>
+            <p class="text-gray-600 leading-relaxed">
+              Nous créons des cérémonies uniques, émouvantes et à votre image,
+              avec des officiants d'exception et des mises en scène magiques.
+            </p>
+            <ul class="mt-8 space-y-4 text-sm">
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check text-[#d4af77]"></i> Rédaction des vœux
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check text-[#d4af77]"></i> Mise en scène
+                personnalisée
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check text-[#d4af77]"></i> Musique &amp;
+                éclairage
+              </li>
+            </ul>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="bg-white rounded-3xl p-10 card-hover">
+            <div
+              class="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center text-4xl mb-8"
+            >
+              ✨
+            </div>
+            <h3 class="text-3xl font-semibold mb-4">Voyage de noces</h3>
+            <p class="text-gray-600 leading-relaxed">
+              Après le « oui », laissez-nous vous emmener vers des destinations
+              paradisiaques avec des expériences sur-mesure.
+            </p>
+            <ul class="mt-8 space-y-4 text-sm">
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check text-[#d4af77]"></i> Honeymoon
+                d'exception
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check text-[#d4af77]"></i> Itinéraires
+                romantiques
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fas fa-check text-[#d4af77]"></i> Expériences privées
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section id="galerie" class="py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="flex justify-between items-end mb-12">
+          <div>
+            <span class="uppercase tracking-widest text-sm text-[#d4af77]"
+              >Inspiration</span
+            >
+            <h2 class="section-title text-6xl">Moments magiques</h2>
+          </div>
+          <a
+            href="#"
+            class="text-[#d4af77] hover:text-rose-600 flex items-center gap-2 text-sm font-medium"
+          >
+            VOIR TOUTE LA GALERIE <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <img
+            src="https://picsum.photos/id/1015/800/1000"
+            class="gallery-img rounded-3xl aspect-[4/5] object-cover"
+            alt="Mariage"
+          />
+          <img
+            src="https://picsum.photos/id/133/800/1000"
+            class="gallery-img rounded-3xl aspect-[4/5] object-cover mt-12"
+            alt="Mariage"
+          />
+          <img
+            src="https://picsum.photos/id/201/800/1000"
+            class="gallery-img rounded-3xl aspect-[4/5] object-cover"
+            alt="Mariage"
+          />
+          <img
+            src="https://picsum.photos/id/251/800/1000"
+            class="gallery-img rounded-3xl aspect-[4/5] object-cover mt-12"
+            alt="Mariage"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- AVIS CLIENTS -->
+    <section id="avis" class="py-28 bg-[#0a0a0a] text-white">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="text-center mb-16">
+          <span class="text-[#d4af77]">Ils nous ont fait confiance</span>
+          <h2 class="section-title text-6xl mt-4">
+            « Le plus beau jour de notre vie »
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-10">
+          <div
+            class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-10"
+          >
+            <div class="flex gap-1 mb-8">★★★★☆</div>
+            <p class="italic leading-relaxed text-lg">
+              "Ever After a transformé notre vision en une réalité encore plus
+              belle que nos rêves. Chaque détail était parfait."
+            </p>
+            <div class="mt-12 flex items-center gap-4">
+              <div class="w-12 h-12 bg-rose-300 rounded-full"></div>
+              <div>
+                <div class="font-medium">Sophie &amp; Alexandre</div>
+                <div class="text-sm text-white/60">
+                  Château de Vaux-le-Vicomte • Juin 2025
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-10"
+          >
+            <div class="flex gap-1 mb-8">★★★★★</div>
+            <p class="italic leading-relaxed text-lg">
+              "Grâce à elles, nous avons vécu un mariage féérique. L'équipe est
+              attentionnée, créative et extrêmement professionnelle."
+            </p>
+            <div class="mt-12 flex items-center gap-4">
+              <div class="w-12 h-12 bg-sky-300 rounded-full"></div>
+              <div>
+                <div class="font-medium">Léa &amp; Thomas</div>
+                <div class="text-sm text-white/60">
+                  Cap d'Antibes • Septembre 2024
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-3xl p-10"
+          >
+            <div class="flex gap-1 mb-8">★★★★★</div>
+            <p class="italic leading-relaxed text-lg">
+              "Un accompagnement de chaque instant. Nous n'aurions rien pu faire
+              sans elles. Merci pour ces souvenirs magiques."
+            </p>
+            <div class="mt-12 flex items-center gap-4">
+              <div class="w-12 h-12 bg-amber-300 rounded-full"></div>
+              <div>
+                <div class="font-medium">Camille &amp; Julien</div>
+                <div class="text-sm text-white/60">Provence • Mai 2025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-8">
+        <div class="grid md:grid-cols-12 gap-20">
+          <div class="md:col-span-5">
+            <h2 class="section-title text-6xl leading-none">
+              Prêts à écrire votre histoire ?
+            </h2>
+            <p class="mt-8 text-xl text-gray-600">
+              Chaque mariage est unique. Racontez-nous vos envies, nous ferons
+              tout pour les dépasser.
+            </p>
+
+            <div class="mt-16 space-y-8">
+              <div class="flex gap-6">
+                <i class="fas fa-envelope text-3xl text-[#d4af77] mt-1"></i>
+                <div>
+                  <div class="font-semibold">contact@everafter-events.fr</div>
+                  <div class="text-sm text-gray-500">Réponse sous 48h</div>
+                </div>
+              </div>
+              <div class="flex gap-6">
+                <i class="fas fa-phone text-3xl text-[#d4af77] mt-1"></i>
+                <div>
+                  <div class="font-semibold">+33 1 76 45 12 89</div>
+                  <div class="text-sm text-gray-500">
+                    Lundi - Vendredi 9h-19h
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-7">
+            <form class="space-y-8" onsubmit="handleSubmit(event)">
+              <div class="grid grid-cols-2 gap-8">
+                <div>
+                  <label class="block text-sm font-medium mb-3"
+                    >Prénom &amp; Nom</label
+                  >
+                  <input
+                    type="text"
+                    id="name"
+                    class="w-full px-8 py-6 border border-gray-200 rounded-2xl focus:outline-none focus:border-[#d4af77]"
+                    placeholder="Emma &amp; Louis"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium mb-3"
+                    >Date du mariage</label
+                  >
+                  <input
+                    type="date"
+                    id="date"
+                    class="w-full px-8 py-6 border border-gray-200 rounded-2xl focus:outline-none focus:border-[#d4af77]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-3"
+                  >Votre rêve en quelques mots</label
+                >
+                <textarea
+                  id="message"
+                  rows="6"
+                  class="w-full px-8 py-6 border border-gray-200 rounded-3xl focus:outline-none focus:border-[#d4af77]"
+                  placeholder="Nous rêvons d'un mariage intimiste en Provence..."
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-8 bg-[#0a0a0a] hover:bg-black text-white text-xl font-semibold rounded-3xl transition-all active:scale-[0.985]"
+              >
+                ENVOYER MA DEMANDE DE RÊVE
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0a0a0a] text-white py-20">
+      <div class="max-w-7xl mx-auto px-8 text-center">
+        <div class="flex justify-center mb-8">
+          <div class="flex items-center gap-3">
+            <div
+              class="w-8 h-8 bg-[#d4af77] rounded-full flex items-center justify-center text-xl"
+            >
+              E
+            </div>
+            <span class="text-3xl font-bold tracking-tight section-title"
+              >Ever After Events</span
+            >
+          </div>
+        </div>
+
+        <p class="text-white/40 max-w-md mx-auto">
+          Créer des souvenirs éternels, un mariage à la fois.
+        </p>
+
+        <div
+          class="mt-16 pt-8 border-t border-white/10 text-xs text-white/30 flex flex-wrap justify-center gap-8"
+        >
+          <div>© 2026 Ever After Events</div>
+          <div>Confidentialité</div>
+          <div>Mentions légales</div>
+          <div>Paris, France</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Tailwind script already loaded via CDN
+
+      function handleSubmit(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+
+        if (!name) {
+          alert("Dites-nous au moins vos prénoms ❤️");
+          return;
+        }
+
+        const message =
+          document.getElementById("message").value ||
+          "Un beau mariage à venir...";
+
+        alert(
+          `Merci ${name.split(" ")[0]} !\n\nVotre demande a bien été reçue. Notre équipe vous contactera très vite pour commencer à rêver ensemble. ✨`,
+        );
+
+        // Reset form
+        e.target.reset();
+      }
+
+      // Smooth scroll for nav links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          if (this.getAttribute("href") !== "#") {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute("href"));
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          }
+        });
+      });
+
+      // Add some scroll animation
+      window.addEventListener("scroll", () => {
+        const hero = document.getElementById("hero");
+        if (window.scrollY > 300) {
+          hero.style.opacity = 0.98;
+        }
+      });
+
+      // Keyboard shortcut fun
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "/" &&
+          document.activeElement.tagName !== "INPUT" &&
+          document.activeElement.tagName !== "TEXTAREA"
+        ) {
+          document
+            .getElementById("contact")
+            .scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    </script>
+  </body>
+</html>
